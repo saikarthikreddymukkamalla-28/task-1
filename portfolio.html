@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sai Karthik Mukkamalla</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+   
+    :root {
+      --white:   #ccf2fd;
+      --off:     #dbff0f;
+      --light:   #c6bcfe;
+      --border:  #ff1ac2;
+      --ink:     #333534;
+      --body:    #000000;
+      --quiet:   #6347ff;
+      --accent:  #eb3925;
+      --font:    'italic', sans-serif;
+      --serif:   'Lora', Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--body);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      height: 58px;
+      display: flex; align-items: center;
+      padding: 0 3rem;
+      justify-content: space-between;
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-style: italic;
+      border-bottom: 4px solid var(--border);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex; align-items: center; gap: 0.1rem;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 0.38rem 0.9rem;
+      color: var(--body);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 5px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--off);
+      color: var(--ink);
+    }
+
+    .nav-links .nav-cta {
+      background: var(--ink);
+      color: var(--white);
+      margin-left: 0.5rem;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: #333;
+      color: var(--white);
+    }
+
+    /* ── LAYOUT ── */
+    section { padding: 5rem 3rem; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      padding-top: 7.5rem;
+      padding-bottom: 5rem;
+      background: var(--white);
+    }
+
+    .hero-wrap {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 3rem; align-items: start;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--body);
+      max-width: 540px;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .hero-links {
+      display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+    }
+
+    .btn-main {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 5px;
+      transition: background 0.15s;
+    }
+    .btn-main:hover { background: #333; }
+
+    .btn-ghost {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      border: 1.5px solid var(--border);
+      color: var(--body);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-radius: 5px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* hero info card */
+    .hero-card {
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.6rem 1.8rem;
+      min-width: 200px;
+    }
+
+    .hero-card-row {
+      display: flex; flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .hcr-item { display: flex; flex-direction: column; }
+    .hcr-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); margin-bottom: 0.15rem; }
+    .hcr-val { font-size: 0.88rem; color: var(--ink); font-weight: 500; }
+    .hcr-val.open { color: #16a34a; font-weight: 600; }
+
+    /* ── SECTION TITLES ── */
+    .sec-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .sec-intro {
+      color: var(--quiet);
+      font-size: 0.94rem;
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .about-text p { margin-bottom: 1rem; font-size: 0.97rem; line-height: 1.8; color: var(--body); }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-facts { display: flex; flex-direction: column; gap: 1rem; }
+
+    .fact-row {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .fact-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .fact-key { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); margin-bottom: 0.2rem; }
+    .fact-val { font-size: 0.94rem; color: var(--ink); font-weight: 500; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--white); }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .sk {
+      padding: 1.4rem 1.6rem;
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .sk:hover { background: var(--off); }
+
+    .sk-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .sk-desc { font-size: 0.83rem; color: var(--quiet); line-height: 1.5; margin-bottom: 0.7rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .chip {
+      font-size: 0.72rem;
+      padding: 0.18rem 0.55rem;
+      background: var(--light);
+      color: var(--body);
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--white); }
+
+    .projects-list { display: flex; flex-direction: column; gap: 0; }
+
+    .proj {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0 1.5rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .proj:first-child { border-top: 1px solid var(--border); }
+
+    .proj-num {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--quiet);
+      padding-top: 0.15rem;
+    }
+
+    .proj-body {}
+    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+    .proj-name { font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .proj-cat { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--quiet); padding-top: 0.15rem; }
+    .proj-desc { font-size: 0.9rem; color: var(--body); line-height: 1.7; margin-bottom: 0.7rem; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--white); }
+
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0 2rem;
+      padding: 1.8rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp:first-child { border-top: 1px solid var(--border); }
+
+    .exp-date { font-size: 0.82rem; color: var(--quiet); padding-top: 0.1rem; line-height: 1.5; }
+    .exp-date strong { display: block; font-size: 0.85rem; color: var(--body); font-weight: 600; }
+
+    .exp-role { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.1rem; }
+    .exp-org { font-size: 0.88rem; color: var(--quiet); margin-bottom: 0.7rem; }
+    .exp-points { padding-left: 1rem; }
+    .exp-points li { font-size: 0.88rem; color: var(--body); margin-bottom: 0.35rem; line-height: 1.6; }
+
+    /* ── CERTIFICATIONS ── */
+    #certifications { background: var(--white); }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .contact-wrap { max-width: 540px; }
+
+    .contact-photo {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .cert {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 1.2rem 1.4rem;
+      display: flex; align-items: flex-start; gap: 0.9rem;
+      transition: border-color 0.15s;
+    }
+    .cert:hover { border-color: #bbb9b4; }
+
+    .cert-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .cert-name { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.15rem; }
+    .cert-org { font-size: 0.78rem; color: var(--quiet); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+
+    .contact-wrap { max-width: 540px; }
+
+    .contact-text { font-size: 1rem; color: var(--body); line-height: 1.8; margin-bottom: 2rem; }
+
+    .contact-rows { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .c-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.85rem 1.1rem;
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .c-row:hover { border-color: var(--ink); background: var(--light); }
+    .c-row svg { width: 17px; height: 17px; color: var(--quiet); flex-shrink: 0; }
+    .c-row-label { color: var(--quiet); font-size: 0.75rem; font-weight: 400; margin-left: auto; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: var(--quiet);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 760px) {
+      nav { padding: 0 1.2rem; }
+      .nav-name { display: none; }
+      .nav-links { gap: 0; }
+      .nav-links a { padding: 0.35rem 0.6rem; font-size: 0.78rem; }
+
+      section { padding: 4rem 1.2rem; }
+      #hero { padding: 6.5rem 1.2rem 3.5rem; }
+
+      .hero-wrap { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .exp { grid-template-columns: 1fr; gap: 0.5rem; }
+      .exp-date { display: flex; gap: 0.5rem; align-items: baseline; }
+      .exp-date strong { display: inline; }
+
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 520px) {
+      .nav-links a { padding: 0.32rem 0.45rem; font-size: 0.72rem; }
+      .nav-links .nav-cta { padding: 0.32rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-name" href="#hero">Sai Karthik</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-wrap">
+    <div>
+      <span class="hero-tag">Portfolio · 2025</span>
+      <h1>Hi, I'm Sai Karthik Mukkamalla</h1>
+      <p class="hero-bio">
+        A Third-year Computer Science student at RGMCET, specializing in AI &amp; ML.
+        I build things — automation tools, embedded systems, voice assistants —
+        and I'm looking for an internship where I can contribute and grow.
+      </p>
+      <div class="hero-links">
+        <a href="#projects" class="btn-main">See my work</a>
+        <a href="#contact" class="btn-main">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-row">
+        <div class="hcr-item">
+          <span class="hcr-label">Degree</span>
+          <span class="hcr-val">B.Tech CSE (AI &amp; ML)</span>
+        </div>
+        <div class="hcr-item">
+          <span class="hcr-label">College</span>
+          <span class="hcr-val">RGMCET, Andhra Pradesh</span>
+        </div>
+        <div class="hcr-item">
+          <span class="hcr-label">Year</span>
+          <span class="hcr-val">3nd Year · 2024–28</span>
+        </div>
+        <div class="hcr-item">
+          <span class="hcr-label">Status</span>
+          <span class="hcr-val open">Open to internships</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <p class="sec-label">About</p>
+    <h2>A little about me</h2>
+    <p class="sec-intro">The person behind the projects.</p>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm from Andhra Pradesh and I'm currently in my second year of B.Tech in Computer Science with a focus on AI and Machine Learning at RGMCET.</p>
+        <p>I'm the kind of person who learns by doing. Reading about something is fine, but I only feel like I really know it after I've built something with it. That's why most of what I've learned has come from actual projects — a gesture controller, a voice assistant, an autonomous carrier.</p>
+        <p>Right now I'm doing an internship at NxtGenSec, working on development fundamentals and getting exposure to real software practices. Outside of that, I'm working toward GSoC and improving my Python and C skills every day.</p>
+      </div>
+
+      <div class="about-facts">
+        <div class="fact-row">
+          <div class="fact-key">Languages</div>
+          <div class="fact-val">Python, Java, C</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Interests</div>
+          <div class="fact-val">Automation, Embedded Systems, AI/ML,Web Development</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Tools I use</div>
+          <div class="fact-val">VS Code, Git, GitHub</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Currently learning</div>
+          <div class="fact-val">Open-source contribution, DSA, Full Stack Web Development</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Goal</div>
+          <div class="fact-val">To Create a Automate robot, To create a My own app</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <p class="sec-label">Skills</p>
+    <h2>What I work with</h2>
+    <p class="sec-intro">Things I've actually used in real projects, not just listed for the sake of it.</p>
+
+    <div class="skills-list">
+      <div class="sk">
+        <div class="sk-title">Python</div>
+        <div class="sk-desc">My main language. I use it for automation, data handling, voice tools, and scripts.</div>
+        <div class="chips">
+          <span class="chip">pyttsx3</span>
+          <span class="chip">SpeechRecognition</span>
+          <span class="chip">openpyxl</span>
+          <span class="chip">os / shutil</span>
+        </div>
+      </div>
+
+      <div class="sk">
+        <div class="sk-title">C Programming</div>
+        <div class="sk-desc">Used for embedded systems work and building a solid foundation in how memory and logic work.</div>
+        <div class="chips">
+          <span class="chip">Pointers</span>
+          <span class="chip">Structs</span>
+          <span class="chip">DSA basics</span>
+        </div>
+      </div>
+
+      <div class="sk">
+        <div class="sk-title">Embedded Systems</div>
+        <div class="sk-desc">Hardware-software projects using sensors, motors, and microcontrollers.</div>
+        <div class="chips">
+          <span class="chip">Servo Motors</span>
+          <span class="chip">IR Sensors</span>
+          <span class="chip">OpenCV</span>
+          <span class="chip">MediaPipe</span>
+        </div>
+      </div>
+
+      <div class="sk">
+        <div class="sk-title">Version Control &amp; Dev Tools</div>
+        <div class="sk-desc">Day-to-day tools for writing, tracking, and managing code properly.</div>
+        <div class="chips">
+          <span class="chip">Git</span>
+          <span class="chip">GitHub</span>
+          <span class="chip">VS Code</span>
+          <span class="chip">Linux terminal</span>
+        </div>
+      </div>
+
+      <div class="sk">
+        <div class="sk-title">Cloud &amp; Security (Certified)</div>
+        <div class="sk-desc">Foundational knowledge from Eduskills certifications in AWS and zero-trust security.</div>
+        <div class="chips">
+          <span class="chip">AWS</span>
+          <span class="chip">Zscaler</span>
+          <span class="chip">Cloud basics</span>
+        </div>
+      </div>
+
+      <div class="sk">
+        <div class="sk-title">Data &amp; Automation</div>
+        <div class="sk-desc">Reading, writing, and processing structured data. Built a feedback system that stores to Excel.</div>
+        <div class="chips">
+          <span class="chip">Excel</span>
+          <span class="chip">CSV</span>
+          <span class="chip">openpyxl</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <p class="sec-label">Projects</p>
+    <h2>Things I've built</h2>
+    <p class="sec-intro">These are real projects, not tutorials I followed along with.</p>
+
+    <div class="projects-list">
+
+
+      <div class="proj">
+        <div class="proj-num">01</div>
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-name">Human-Following Luggage Carrier</div>
+            <div class="proj-cat">Robotics · Hardware</div>
+          </div>
+          <p class="proj-desc">A carrier that autonomously tracks and follows a person. Uses IR sensors and motor control logic to maintain distance and direction — designed to carry luggage hands-free.</p>
+          <div class="chips">
+            <span class="chip">Embedded C</span><span class="chip">IR Sensors</span><span class="chip">Motor Control</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-num">02</div>
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-name">Voice Assistant</div>
+            <div class="proj-cat">Python · Automation</div>
+          </div>
+          <p class="proj-desc">A desktop voice assistant that listens for spoken commands and responds — tells time, opens apps, searches the web. Built entirely in Python using speech and TTS libraries.</p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">pyttsx3</span><span class="chip">SpeechRecognition</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-num">03</div>
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-name">File Organizer Tool</div>
+            <div class="proj-cat">Python · Utility</div>
+          </div>
+          <p class="proj-desc">Scans a folder and automatically sorts every file into subfolders by type — images, documents, videos, etc. Useful for cleaning up Downloads in one command.</p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">os</span><span class="chip">shutil</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-num">04</div>
+        <div class="proj-body">
+          <div class="proj-top">
+            <div class="proj-name">Feedback Collection System</div>
+            <div class="proj-cat">Python · Data</div>
+          </div>
+          <p class="proj-desc">Collects form-based feedback from users and saves each response as a row in an Excel sheet. Practical for classroom surveys or small event feedback collection.</p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">openpyxl</span><span class="chip">Excel</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <p class="sec-label">Experience</p>
+    <h2>Where I've worked</h2>
+    <p class="sec-intro">Still early in my career, but picking up real experience along the way.</p>
+
+    <div class="exp-list">
+
+      <div class="exp">
+        <div class="exp-date">
+          <strong>2026 — Present</strong>
+          Ongoing
+        </div>
+        <div>
+          <div class="exp-role">Development Intern</div>
+          <div class="exp-org">NxtGenSec</div>
+          <ul class="exp-points">
+            <li>Set up a full development environment from scratch — Git, VS Code, Python, GitHub.</li>
+            <li>Created and maintained a submission repository for weekly internship assignments.</li>
+            <li>Working through software development fundamentals with a focus on clean practices and version control.</li>
+            <li>Getting exposure to security-focused development as part of the NxtGenSec curriculum.</li>
+          </ul>
+          <div class="chips" style="margin-top:0.8rem;">
+            <span class="chip">Python</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp">
+        <div class="exp-date">
+          <strong>2024 — Present</strong>
+          3nd Year
+        </div>
+        <div>
+          <div class="exp-role">B.Tech Student — AI &amp; ML</div>
+          <div class="exp-org">RGMCET, Andhra Pradesh</div>
+          <ul class="exp-points">
+            <li>Specializing in Artificial Intelligence and Machine Learning within the CSE department.</li>
+            <li>Built 5+ independent projects covering embedded systems, automation, and data tools.</li>
+            <li>Completed certifications in AWS, Zscaler, Robotics, Oracle, and NPTEL alongside coursework.</li>
+            <li>Delivered technical seminars and participated in design thinking workshops.</li>
+          </ul>
+          <div class="chips" style="margin-top:0.8rem;">
+            <span class="chip">Python</span><span class="chip">C</span><span class="chip">AI &amp; ML</span><span class="chip">Embedded</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrap">
+    <p class="sec-label">Certifications</p>
+    <h2>Certificates</h2>
+    <p class="sec-intro">Courses and certifications I've completed.</p>
+
+    <div class="certs-grid">
+      <div class="cert">
+        <div class="cert-icon">☁️</div>
+        <div>
+          <div class="cert-name">AWS Cloud Foundations</div>
+          <div class="cert-org">Amazon Web Services · Eduskills</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon">🔒</div>
+        <div>
+          <div class="cert-name">Zscaler Zero Trust Associate</div>
+          <div class="cert-org">Zscaler · Eduskills</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon">🤖</div>
+        <div>
+          <div class="cert-name">Robotics Fundamentals</div>
+          <div class="cert-org">Eduskills</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon">🗄️</div>
+        <div>
+          <div class="cert-name">Oracle Certification</div>
+          <div class="cert-org">Oracle</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon">📘</div>
+        <div>
+          <div class="cert-name">NPTEL Certification</div>
+          <div class="cert-org">IIT · NPTEL</div>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-icon">🛡️</div>
+        <div>
+          <div class="cert-name">NxtGenSec Internship</div>
+          <div class="cert-org">Development &amp; Security · 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <p class="sec-label">Contact</p>
+    <h2>Get in touch</h2>
+
+    <div class="contact-wrap">
+      <p class="contact-text">
+        I'm open to internships, collaborations, and interesting projects.
+        If you want to work together or just have a question, feel free to reach out —
+        I reply to everything.
+      </p>
+
+      <div class="contact-rows">
+        <a href="saikarthikreddymukkamalla@gmail.com" class="c-row">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          saikarthikreddymukkamalla@gmail.com
+          <span class="c-row-label">Email</span>
+        </a>
+        <a href="https://github.com/saikarthikreddymukkamalla-28" target="_blank" class="c-row">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+          github.com/saikarthikreddymukkamalla-28
+          <span class="c-row-label">GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/mukkamalla-sai-karthik-reddy-037142384/" target="_blank" class="c-row">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          linkedin.com/in/mukkamalla-sai-karthik-reddy-037142384/
+          <span class="c-row-label">LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Sai Karthik Mukkamalla · Andhra Pradesh, India</span>
+  <span>B.Tech CSE (AI &amp; ML) · RGMCET · 2025</span>
+</footer>
+
+</body>
+</html>
